@@ -1,272 +1,259 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Text;
 
-namespace CayNhiPhanDSA
+namespace Buoi04_Cay
 {
-    public class NutCay
+    class Node
     {
-        public int giaTri;
-        public NutCay trai;
-        public NutCay phai;
+        public int info;
+        public Node left;
+        public Node right;
 
-        public NutCay(int giaTri)
+        public Node(int x)
         {
-            this.giaTri = giaTri;
-            this.trai = null;
-            this.phai = null;
+            info = x;
+            left = null;
+            right = null;
         }
     }
 
-    public class CayNhiPhan
+    class Program
     {
-        public NutCay goc;
-
-        public CayNhiPhan()
+        static int NhapSoNguyen(string thongBao)
         {
-            goc = null;
+            int kq;
+            while (true)
+            {
+                Console.Write(thongBao);
+                if (int.TryParse(Console.ReadLine(), out kq))
+                    return kq;
+                Console.WriteLine("Gia tri khong hop le, nhap lai so nguyen!");
+            }
         }
 
-        public NutCay TimNut(NutCay p, int x)
+        static Node TaoCay()
         {
-            if (p == null)
-            {
-                return null;
-            }
+            int x = NhapSoNguyen("Nhap gia tri nut (-1 la khong co nut): ");
+            if (x == -1) return null;
 
-            if (p.giaTri == x)
-            {
-                return p;
-            }
-
-            NutCay kqTrai = TimNut(p.trai, x);
-            if (kqTrai != null)
-            {
-                return kqTrai;
-            }
-
-            return TimNut(p.phai, x);
+            Node p = new Node(x);
+            p.left = TaoCay();
+            p.right = TaoCay();
+            return p;
         }
 
-        // Bai 1: Dem so nut tren cay nhi phan
-        public int DemSoNut(NutCay p)
+        static void Bai1()
         {
-            if (p == null)
+            int DemNut(Node T)
             {
-                return 0;
+                if (T == null) return 0;
+                return 1 + DemNut(T.left) + DemNut(T.right);
             }
 
-            return 1 + DemSoNut(p.trai) + DemSoNut(p.phai);
+            Console.WriteLine("\n=== Bai 1: Dem so nut tren cay nhi phan ===");
+            Node root = TaoCay();
+            Console.WriteLine("So nut tren cay: " + DemNut(root));
         }
 
-        // Bai 2: Tinh tong gia tri cac nut tren cay nhi phan
-        public int TinhTongGiaTri(NutCay p)
+        static void Bai2()
         {
-            if (p == null)
+            long TongNut(Node T)
             {
-                return 0;
+                if (T == null) return 0;
+                return T.info + TongNut(T.left) + TongNut(T.right);
             }
 
-            return p.giaTri + TinhTongGiaTri(p.trai) + TinhTongGiaTri(p.phai);
+            Console.WriteLine("\n=== Bai 2: Tinh tong gia tri cac nut ===");
+            Node root = TaoCay();
+            Console.WriteLine("Tong gia tri cac nut: " + TongNut(root));
         }
 
-        // Bai 3: Hien thi gia tri cac nut tren cay nhi phan
-        public void HienThiCacNut(NutCay p)
+        static void Bai3()
         {
-            if (p == null)
+            void HienThi(Node T)
             {
+                if (T == null) return;
+                Console.Write(T.info + " ");
+                HienThi(T.left);
+                HienThi(T.right);
+            }
+
+            Console.WriteLine("\n=== Bai 3: Hien thi gia tri cac nut ===");
+            Node root = TaoCay();
+            if (root == null)
+            {
+                Console.WriteLine("Cay rong!");
                 return;
             }
-
-            Console.Write(p.giaTri + " ");
-            HienThiCacNut(p.trai);
-            HienThiCacNut(p.phai);
+            Console.Write("Cac nut tren cay: ");
+            HienThi(root);
+            Console.WriteLine();
         }
 
-        // Bai 4: Hien thi gia tri cac nut co gia tri chan tren cay nhi phan
-        public void HienThiNutChan(NutCay p)
+        static void Bai4()
         {
-            if (p == null)
+            void HienThiChan(Node T)
             {
+                if (T == null) return;
+                if (T.info % 2 == 0)
+                    Console.Write(T.info + " ");
+                HienThiChan(T.left);
+                HienThiChan(T.right);
+            }
+
+            Console.WriteLine("\n=== Bai 4: Hien thi cac nut co gia tri chan ===");
+            Node root = TaoCay();
+            Console.Write("Cac nut co gia tri chan: ");
+            HienThiChan(root);
+            Console.WriteLine();
+        }
+
+        static void Bai5()
+        {
+            int DemChan(Node T)
+            {
+                if (T == null) return 0;
+                int dem = 0;
+                if (T.info % 2 == 0) dem = 1;
+                return dem + DemChan(T.left) + DemChan(T.right);
+            }
+
+            Console.WriteLine("\n=== Bai 5: Dem so nut co gia tri chan ===");
+            Node root = TaoCay();
+            Console.WriteLine("So nut co gia tri chan: " + DemChan(root));
+        }
+
+        static void Bai6()
+        {
+            Node TimNut(Node T, int giaTri)
+            {
+                if (T == null) return null;
+                if (T.info == giaTri) return T;
+                Node kq = TimNut(T.left, giaTri);
+                if (kq != null) return kq;
+                return TimNut(T.right, giaTri);
+            }
+
+            Console.WriteLine("\n=== Bai 6: Dem so con cua mot nut ===");
+            Node root = TaoCay();
+            int x = NhapSoNguyen("Nhap gia tri nut can dem con: ");
+            Node nut = TimNut(root, x);
+            if (nut == null)
+            {
+                Console.WriteLine("Khong tim thay nut " + x);
                 return;
-            }
-
-            if (p.giaTri % 2 == 0)
-            {
-                Console.Write(p.giaTri + " ");
-            }
-
-            HienThiNutChan(p.trai);
-            HienThiNutChan(p.phai);
-        }
-
-        // Bai 5: Dem so nut co gia tri chan tren cay nhi phan
-        public int DemNutChan(NutCay p)
-        {
-            if (p == null)
-            {
-                return 0;
-            }
-
-            int dem = (p.giaTri % 2 == 0) ? 1 : 0;
-            return dem + DemNutChan(p.trai) + DemNutChan(p.phai);
-        }
-
-        // Bai 6: Dem so con truc tiep cua mot nut co gia tri x tren cay nhi phan
-        public int DemSoConCuaNut(NutCay p, int x)
-        {
-            NutCay nutCanTim = TimNut(p, x);
-            if (nutCanTim == null)
-            {
-                return -1;
             }
 
             int soCon = 0;
-            if (nutCanTim.trai != null)
-            {
-                soCon++;
-            }
-            if (nutCanTim.phai != null)
-            {
-                soCon++;
-            }
-
-            return soCon;
+            if (nut.left != null) soCon++;
+            if (nut.right != null) soCon++;
+            Console.WriteLine("Nut " + x + " co " + soCon + " con");
         }
-
-        // Bai 7: Hien thi gia tri cac nut tren cay con trai cua cay nhi phan
-        public void HienThiCayConTrai(NutCay p)
+        static void Bai7()
         {
-            if (p == null || p.trai == null)
+            void LNR(Node T)
             {
-                Console.WriteLine("Cay khong co cay con trai.");
+                if (T == null) return;
+                LNR(T.left);
+                Console.Write(T.info + " ");
+                LNR(T.right);
+            }
+
+            Console.WriteLine("\n=== Bai 7: Hien thi cac nut tren cay con trai ===");
+            Node root = TaoCay();
+            if (root == null || root.left == null)
+            {
+                Console.WriteLine("Cay con trai rong!");
                 return;
             }
 
-            HienThiCacNut(p.trai);
+            Console.Write("Cac nut tren cay con trai (LNR): ");
+            LNR(root.left);
             Console.WriteLine();
         }
 
-        // Bai 8: Duyet cay nhi phan theo cac thu tu
-        public void DuyetTruoc(NutCay p)
+        static void Bai8()
         {
-            if (p == null)
+            void NLR(Node T)
             {
+                if (T == null) return;
+                Console.Write(T.info + " ");
+                NLR(T.left);
+                NLR(T.right);
+            }
+
+            void LNR(Node T)
+            {
+                if (T == null) return;
+                LNR(T.left);
+                Console.Write(T.info + " ");
+                LNR(T.right);
+            }
+
+            void LRN(Node T)
+            {
+                if (T == null) return;
+                LRN(T.left);
+                LRN(T.right);
+                Console.Write(T.info + " ");
+            }
+
+            Console.WriteLine("\n=== Bai 8: Duyet cay theo NLR, LNR, LRN ===");
+            Node root = TaoCay();
+            if (root == null)
+            {
+                Console.WriteLine("Cay rong!");
                 return;
             }
 
-            Console.Write(p.giaTri + " ");
-            DuyetTruoc(p.trai);
-            DuyetTruoc(p.phai);
+            Console.Write("NLR: ");
+            NLR(root);
+            Console.WriteLine();
+
+            Console.Write("LNR: ");
+            LNR(root);
+            Console.WriteLine();
+
+            Console.Write("LRN: ");
+            LRN(root);
+            Console.WriteLine();
         }
 
-        public void DuyetGiua(NutCay p)
-        {
-            if (p == null)
-            {
-                return;
-            }
-
-            DuyetGiua(p.trai);
-            Console.Write(p.giaTri + " ");
-            DuyetGiua(p.phai);
-        }
-
-        public void DuyetSau(NutCay p)
-        {
-            if (p == null)
-            {
-                return;
-            }
-
-            DuyetSau(p.trai);
-            DuyetSau(p.phai);
-            Console.Write(p.giaTri + " ");
-        }
-
-        public void DuyetTheoChieuRong(NutCay p)
-        {
-            if (p == null)
-            {
-                return;
-            }
-
-            Queue<NutCay> hangDoi = new Queue<NutCay>();
-            hangDoi.Enqueue(p);
-
-            while (hangDoi.Count > 0)
-            {
-                NutCay hienTai = hangDoi.Dequeue();
-                Console.Write(hienTai.giaTri + " ");
-
-                if (hienTai.trai != null)
-                {
-                    hangDoi.Enqueue(hienTai.trai);
-                }
-
-                if (hienTai.phai != null)
-                {
-                    hangDoi.Enqueue(hienTai.phai);
-                }
-            }
-        }
-    }
-
-    internal class Program
-    {
         static void Main(string[] args)
         {
-            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            Console.OutputEncoding = Encoding.UTF8;
 
-            CayNhiPhan cay = new CayNhiPhan();
-            cay.goc = new NutCay(10);
-            cay.goc.trai = new NutCay(5);
-            cay.goc.phai = new NutCay(15);
-            cay.goc.trai.trai = new NutCay(2);
-            cay.goc.trai.phai = new NutCay(8);
-            cay.goc.phai.phai = new NutCay(20);
-
-            Console.WriteLine("Bai 1 - Tong so nut: " + cay.DemSoNut(cay.goc));
-            Console.WriteLine("Bai 2 - Tong gia tri cac nut: " + cay.TinhTongGiaTri(cay.goc));
-
-            Console.Write("Bai 3 - Gia tri cac nut: ");
-            cay.HienThiCacNut(cay.goc);
-            Console.WriteLine();
-
-            Console.Write("Bai 4 - Gia tri cac nut chan: ");
-            cay.HienThiNutChan(cay.goc);
-            Console.WriteLine();
-
-            Console.WriteLine("Bai 5 - So luong nut chan: " + cay.DemNutChan(cay.goc));
-
-            int x = 5;
-            int soCon = cay.DemSoConCuaNut(cay.goc, x);
-            if (soCon == -1)
+            while (true)
             {
-                Console.WriteLine($"Bai 6 - Khong tim thay nut {x} tren cay.");
+                Console.WriteLine("\n=== MENU BUOI 04 - CAY ===");
+                Console.WriteLine("1. Bai 1 - Dem so nut tren cay");
+                Console.WriteLine("2. Bai 2 - Tinh tong gia tri cac nut");
+                Console.WriteLine("3. Bai 3 - Hien thi gia tri cac nut");
+                Console.WriteLine("4. Bai 4 - Hien thi cac nut co gia tri chan");
+                Console.WriteLine("5. Bai 5 - Dem so nut co gia tri chan");
+                Console.WriteLine("6. Bai 6 - Dem so con cua mot nut");
+                Console.WriteLine("7. Bai 7 - Hien thi cac nut tren cay con trai");
+                Console.WriteLine("8. Bai 8 - Duyet cay theo NLR, LNR, LRN");
+                Console.WriteLine("0. Thoat");
+
+                int chon = NhapSoNguyen("Chon bai: ");
+                if (chon == 0) break;
+
+                switch (chon)
+                {
+                    case 1: Bai1(); break;
+                    case 2: Bai2(); break;
+                    case 3: Bai3(); break;
+                    case 4: Bai4(); break;
+                    case 5: Bai5(); break;
+                    case 6: Bai6(); break;
+                    case 7: Bai7(); break;
+                    case 8: Bai8(); break;
+                    default:
+                        Console.WriteLine("Lua chon khong hop le!");
+                        break;
+                }
             }
-            else
-            {
-                Console.WriteLine($"Bai 6 - So con truc tiep cua nut {x}: {soCon}");
-            }
-
-            Console.Write("Bai 7 - Gia tri cac nut tren cay con trai: ");
-            cay.HienThiCayConTrai(cay.goc);
-
-            Console.Write("Bai 8a - Duyet truoc (NLR): ");
-            cay.DuyetTruoc(cay.goc);
-            Console.WriteLine();
-
-            Console.Write("Bai 8b - Duyet giua (LNR): ");
-            cay.DuyetGiua(cay.goc);
-            Console.WriteLine();
-
-            Console.Write("Bai 8c - Duyet sau (LRN): ");
-            cay.DuyetSau(cay.goc);
-            Console.WriteLine();
-
-            Console.Write("Bai 8d - Duyet theo chieu rong (BFS): ");
-            cay.DuyetTheoChieuRong(cay.goc);
-            Console.WriteLine();
         }
     }
 }
